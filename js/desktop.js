@@ -1,5 +1,6 @@
 // 바탕화면: 아이콘, 메뉴 줄, 시작 메뉴, 시계, 바탕화면 그림
 import { openAbout } from './apps/about.js';
+import { openMessenger } from './apps/messenger.js';
 import { openNotepad } from './apps/notepad.js';
 import { openSettings } from './apps/settings.js';
 import { openTrash, restoredItems, trashItems } from './apps/trash.js';
@@ -8,8 +9,9 @@ import { sfx } from './sound.js';
 import { onChange, save, store } from './storage.js';
 import { $, esc, fmtTime } from './ui.js';
 
-// 바탕화면 프로그램 목록. 다음 단계에서 메신저, 받은 편지함, 사진첩, 내 작품 폴더가 여기에 추가돼요.
+// 바탕화면 프로그램 목록. 다음 단계에서 받은 편지함, 사진첩, 내 작품 폴더가 여기에 추가돼요.
 const APPS = [
+  { id: 'buddy', label: 'Puffy Buddy', icon: () => 'assets/icons/buddy.svg', open: () => openMessenger() },
   { id: 'notepad', label: '메모장', icon: () => 'assets/icons/notepad.svg', open: () => openNotepad() },
   { id: 'trash', label: '휴지통', icon: () => (trashItems().length ? 'assets/icons/trash-full.svg' : 'assets/icons/trash-empty.svg'), open: () => openTrash() },
   { id: 'settings', label: '설정', icon: () => 'assets/icons/settings.svg', open: () => openSettings() },

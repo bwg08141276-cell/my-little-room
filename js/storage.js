@@ -10,6 +10,9 @@ const defaults = {
   restored: [],         // 휴지통에서 되살린 파일 id
   trashEmptied: false,  // 휴지통을 비웠는지
   visits: 0,
+  buddyNick: '',        // 메신저 내 대화명
+  buddyStatus: 'online',
+  seenRooms: [],        // 끝까지 본 대화방 (다시 열면 바로 전체가 보임)
 };
 
 function load() {

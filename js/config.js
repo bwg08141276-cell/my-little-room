@@ -3,8 +3,8 @@ export const CONFIG = {
   siteName: 'MY LITTLE ROOM',
   osName: 'MY LITTLE ROOM',
   osEdition: 'mongle edition · 2002',
-  creatorName: '방장', // 크리에이터 닉네임 (정해지면 바꾸기)
-  version: '1단계 (바탕화면)',
+  creatorName: '닷지♡', // 크리에이터 닉네임
+  version: '2단계 (메신저)',
 };
 
 // 바탕화면 그림 목록 (assets/wallpapers/ 의 파일 이름)

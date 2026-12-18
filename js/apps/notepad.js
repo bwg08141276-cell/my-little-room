@@ -1,4 +1,4 @@
-// 메모장: 방장의 메모(읽기 전용) + 내 메모(이 브라우저에만 저장)
+// 메모장: 닷지의 메모(읽기 전용) + 내 메모(이 브라우저에만 저장)
 import { CREATOR_NOTES } from '../../data/notes.js';
 import { save, store } from '../storage.js';
 import { confirmBox, esc, fmtDate } from '../ui.js';
@@ -21,7 +21,7 @@ export function openNotepad(startId) {
       body.innerHTML = `
         <div class="np">
           <aside class="np-side">
-            <p class="np-group">방장의 메모</p>
+            <p class="np-group">닷지의 메모</p>
             <ul class="np-list" data-list="creator"></ul>
             <p class="np-group">내 메모 <small>이 기기에만 저장돼요</small></p>
             <ul class="np-list" data-list="mine"></ul>

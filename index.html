@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MY LITTLE ROOM</title>
-  <meta name="claude:search" content="2000년대 초 반투명 민트 일체형 컴퓨터를 클로즈업한 레트로 데스크톱 웹사이트. 전원을 켜면 부팅과 로그인을 거쳐 구름과 네온 격자가 있는 몽글몽글한 바탕화면이 나오고, 메모장, 휴지통, 설정 창을 열고 옮기고 닫을 수 있습니다. Y2K, 옛날 컴퓨터, 가상 운영체제 느낌.">
+  <meta name="claude:search" content="2000년대 초 반투명 민트 일체형 컴퓨터를 클로즈업한 레트로 데스크톱 웹사이트. 전원을 켜면 부팅과 로그인을 거쳐 구름과 네온 격자가 있는 몽글몽글한 바탕화면이 나오고, Puffy Buddy 메신저, 메모장, 휴지통, 설정 창을 열고 옮기고 닫을 수 있습니다. Y2K, 옛날 컴퓨터, 가상 운영체제 느낌.">
   <meta name="description" content="A little retro world, just for you.">
   <meta name="theme-color" content="#cdeee3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/computer.css">
   <link rel="stylesheet" href="css/desktop.css">
   <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/messenger.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -93,6 +94,7 @@
                 <button type="button" role="menuitem" data-cmd="shutdown">시스템 종료</button>
               </div>
 
+              <div class="toasts" id="toasts" aria-live="polite"></div>
               <div class="modal-layer" id="modal-layer" hidden></div>
             </section>
 
