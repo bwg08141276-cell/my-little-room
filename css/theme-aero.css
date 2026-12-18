@@ -1,0 +1,338 @@
+/* ===== 테마: 진짜 옛날 컴퓨터 + 살짝 프루티거 에어로 =====
+   다른 css 뒤에 불러와서 창·버튼·작업 표시줄 겉모습만 덮어써요.
+   이 파일만 빼면 예전(몽글 파스텔) 모습으로 돌아가요. */
+
+:root {
+  /* 옛날 화면처럼 작은 비트맵 글씨 */
+  --font: 'Galmuri11', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --ui: 12px;
+  /* 에어로 물빛 */
+  --aqua-l: #c8fbff;
+  --aqua: #44c7e0;
+  --aqua-d: #137fa6;
+  --leaf: #59c25a;
+  --leaf-d: #2c8f37;
+  --face: #eef3f6;      /* 창 바탕 (옛날 회색빛) */
+  --face-d: #c9d4dc;
+  --hi: #ffffff;        /* 입체 테두리 밝은 쪽 */
+  --lo: #8a9aa8;        /* 입체 테두리 어두운 쪽 */
+  --lo-dd: #4b5866;
+}
+
+body { font-size: var(--ui); }
+
+/* 광택 공통: 위쪽 절반에 반짝이는 띠 */
+.gloss, .win-titlebar, .taskbar, .start-btn, .btn, .pb-toast-head, .start-head, .menubar {
+  position: relative;
+}
+
+/* ---------- 브라운관 조금 더 진하게 ---------- */
+.crt-glass {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 26%, transparent 38%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 10, 20, 0.32) 100%),
+    repeating-linear-gradient(rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.07) 2px 3px);
+}
+.screen::after {
+  /* 살짝 번지는 화면 (형광체 느낌) */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 40px rgba(120, 220, 255, 0.18);
+  animation: flicker 6s steps(1) infinite;
+}
+@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 0.85; } 48% { opacity: 1; } }
+
+/* ---------- 위쪽 메뉴 줄: 은색 금속판 ---------- */
+.menubar {
+  height: 26px;
+  font-size: var(--ui);
+  background: linear-gradient(#ffffff, #e9eef2 50%, #d7dfe6 51%, #e6ecf0);
+  border-bottom: 1px solid var(--lo);
+  box-shadow: inset 0 -1px 0 var(--hi);
+  backdrop-filter: none;
+}
+.menu-logo { border-radius: 3px; }
+.menu-logo[aria-expanded='true'], .menu-logo:hover, .menu-sound:hover { background: linear-gradient(var(--aqua-l), var(--aqua)); }
+.menu-sound { border-radius: 3px; font-size: var(--ui); }
+
+/* ---------- 바탕화면 아이콘: 옛날식 선택 ---------- */
+.icon { border-radius: 2px; font-size: var(--ui); }
+.icon span { background: none; border-radius: 0; text-shadow: 1px 1px 0 #1b3550, 0 0 3px #1b3550; }
+.icon:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+.icon.is-selected { background: rgba(30, 120, 200, 0.28); border: 1px dotted #fff; }
+.icon.is-selected span { background: #1f6fc4; text-shadow: none; }
+.icon.is-selected img { filter: drop-shadow(0 3px 4px rgba(20, 40, 70, 0.35)) sepia(0.3) hue-rotate(170deg) saturate(1.4); }
+
+/* ---------- 작업 표시줄: 물빛 유리 막대 ---------- */
+.taskbar {
+  height: 40px;
+  padding: 0 4px;
+  border-top: 1px solid #b8f3ff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#3fb6d6, #1585b0 55%, #0f6f98);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 -1px 0 #0d5f83;
+  backdrop-filter: none;
+}
+.start-btn {
+  height: 34px;
+  padding: 0 16px 0 8px;
+  border: 1px solid #1d6b26;
+  border-radius: 4px 16px 16px 4px;
+  font: 700 14px var(--pixel);
+  font-style: italic;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#86e06d, var(--leaf) 55%, var(--leaf-d));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 60, 0, 0.25), 1px 0 0 rgba(255, 255, 255, 0.3);
+  text-shadow: 1px 1px 1px rgba(0, 50, 0, 0.7);
+}
+.start-btn:hover { filter: brightness(1.08); }
+.start-btn[aria-expanded='true'] {
+  background: linear-gradient(var(--leaf-d), var(--leaf) 60%, #86e06d);
+  box-shadow: inset 0 2px 4px rgba(0, 40, 0, 0.45);
+}
+.task {
+  height: 30px;
+  border: 1px solid rgba(8, 70, 100, 0.8);
+  border-radius: 3px;
+  color: #fff;
+  font-size: var(--ui);
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.6);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5cc9e6, #2a98c3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.task:hover { filter: brightness(1.1); }
+.task.is-active {
+  border-color: #063f5c;
+  background: linear-gradient(#0d6189, #1a7ea8);
+  box-shadow: inset 1px 2px 3px rgba(0, 20, 40, 0.55);
+}
+.tray-clock {
+  padding: 5px 10px;
+  border-radius: 2px;
+  color: #fff;
+  font-size: var(--ui);
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.6);
+  background: linear-gradient(#1a83ad, #0f6d93);
+  border-left: 1px solid #0b5576;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- 펼침 메뉴 ---------- */
+.popup-menu {
+  padding: 3px;
+  border: 1px solid var(--lo-dd);
+  border-radius: 4px;
+  background: var(--face);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.18), 0 8px 20px rgba(20, 40, 70, 0.25), inset 1px 1px 0 var(--hi);
+  backdrop-filter: none;
+}
+.popup-menu button { min-height: 30px; border-radius: 2px; font-size: var(--ui); }
+.popup-menu button:hover, .popup-menu button:focus-visible { color: #fff; background: linear-gradient(#4fc1e8, #1d86c4); }
+.popup-menu hr { border-top: 1px solid var(--lo); border-bottom: 1px solid var(--hi); }
+.start-menu { bottom: 42px; }
+.start-head {
+  margin: -3px -3px 4px;
+  border-radius: 3px 3px 0 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#3fb6d6, #1585b0);
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.7);
+}
+.start-head img { border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.8); }
+
+/* ---------- 창: 입체 테두리 + 물빛 제목줄 ---------- */
+.win {
+  border: 1px solid #0f5f86;
+  border-radius: 7px 7px 3px 3px;
+  background: var(--face);
+  box-shadow: inset 0 0 0 2px #7fd4ec, 3px 4px 0 rgba(10, 30, 50, 0.18), 0 12px 28px rgba(10, 30, 60, 0.3);
+  backdrop-filter: none;
+  padding: 0 3px 3px;
+  background-clip: padding-box;
+}
+.win:not(.is-focused) { box-shadow: inset 0 0 0 2px #b9dbe6, 2px 3px 0 rgba(10, 30, 50, 0.12); }
+.win:not(.is-focused) .win-titlebar { filter: grayscale(0.7) brightness(1.08); opacity: 1; }
+.win.is-max { padding: 0; border-radius: 0; }
+.win-titlebar {
+  height: 30px;
+  margin: 0 -3px;
+  padding: 0 4px 0 8px;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 1px solid #0d5b80;
+  color: #fff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.18) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5fd6ee, #229fcb 55%, #1479a6);
+}
+.win.is-max .win-titlebar { margin: 0; border-radius: 0; }
+.win-title { font: 700 13px var(--pixel); text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.75); }
+.win-titlebar img { filter: drop-shadow(0 1px 0 rgba(0, 40, 70, 0.5)); }
+.win-btns { gap: 3px; }
+.win-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5fb8ee, #1f72c6);
+  box-shadow: 0 0 0 1px rgba(0, 50, 80, 0.4);
+}
+.win-btn svg { width: 9px; height: 9px; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4)); }
+.win-btn[data-act='close'] {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#ff9a8a, #e0452f);
+}
+.win-btn:hover { filter: brightness(1.15); }
+.win-body {
+  background: #fff;
+  border: 1px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--face-d);
+}
+.win.is-max .win-body { border: 0; box-shadow: none; }
+.win-resize { background: linear-gradient(135deg, transparent 50%, var(--lo) 50% 56%, transparent 56% 66%, var(--lo) 66% 72%, transparent 72% 82%, var(--lo) 82% 88%, transparent 88%); }
+
+/* ---------- 버튼: 에어로 젤리 버튼 ---------- */
+.btn {
+  min-height: 28px;
+  padding: 3px 14px;
+  border: 1px solid #5b7c92;
+  border-radius: 4px;
+  font-size: var(--ui);
+  background: linear-gradient(#ffffff, #f0f4f7 48%, #dde6ec 52%, #eef3f6);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.btn:hover { border-color: var(--aqua-d); background: linear-gradient(#f4fdff, #dff6fd 48%, #bfe9f7 52%, #d9f3fb); }
+.btn:active { box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.2); }
+.btn-primary {
+  color: #fff;
+  border-color: #0f5f86;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5fd6ee, #1d8fc0);
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.6);
+}
+.btn-primary:hover { background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15) 48%, rgba(255, 255, 255, 0) 52%), linear-gradient(#7fe2f4, #2aa3d2); }
+.btn-danger {
+  border-color: #9c2a1b;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#ff9a8a, #d9412b);
+  text-shadow: 1px 1px 0 rgba(90, 20, 10, 0.6);
+}
+
+/* 입력칸: 움푹 들어간 옛날식 */
+.win input[type='text'], .win input:not([type]), .win textarea, .win select, .np-title {
+  border: 1px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  border-radius: 0;
+  background: #fff;
+  box-shadow: inset 1px 1px 0 var(--lo-dd);
+}
+
+/* ---------- 확인 창 ---------- */
+.modal {
+  padding: 0 0 12px;
+  border: 1px solid #0f5f86;
+  border-radius: 7px 7px 3px 3px;
+  background: var(--face);
+  box-shadow: inset 0 0 0 2px #7fd4ec, 3px 4px 0 rgba(10, 30, 50, 0.2), 0 16px 36px rgba(10, 30, 60, 0.35);
+  overflow: hidden;
+}
+.modal-title {
+  margin: 0 0 12px !important;
+  padding: 6px 10px;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.75);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.18) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5fd6ee, #229fcb 55%, #1479a6);
+}
+.modal p:not(.modal-title), .modal-actions { margin-left: 14px; margin-right: 14px; }
+
+/* ---------- 스크롤바: 두툼한 옛날식 (PC에서만 보여요) ---------- */
+.win ::-webkit-scrollbar { width: 16px; height: 16px; }
+.win ::-webkit-scrollbar-track { background: repeating-conic-gradient(#e6edf2 0 25%, #f6f9fb 0 50%) 0 0 / 2px 2px; }
+.win ::-webkit-scrollbar-thumb {
+  border: 1px solid #4f8aa8;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c8f2fc, #7fd0ea 50%, #5ebedf);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- 메신저·앱 안쪽 색을 물빛에 맞춤 ---------- */
+.pb-tab { font-size: var(--ui); }
+.pb-toast { border-radius: 4px; border: 1px solid #0f5f86; }
+.pb-toast-head {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(#5fd6ee, #1d8fc0);
+  text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.6);
+}
+.pb-say { font-size: 13px; }
+.paper, .paper * { font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif; }
+
+/* ---------- 부팅: 옛날 컴퓨터 검은 글자 화면 ---------- */
+.post {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 18px 22px;
+  overflow: hidden;
+  font: 13px/1.55 var(--pixel);
+  color: #b8f7d8;
+  background: #050a0c;
+  text-shadow: 0 0 6px rgba(120, 255, 200, 0.55);
+  white-space: pre-wrap;
+}
+.post::after { content: '_'; animation: blink 0.8s steps(1) infinite; }
+.boot-screen {
+  background:
+    radial-gradient(circle at 50% 120%, rgba(89, 194, 90, 0.55), transparent 55%),
+    linear-gradient(#0d6f9a, #2ab0d6 45%, #c8f5ff);
+  color: #fff;
+}
+.boot-title { text-shadow: 1px 2px 0 rgba(0, 40, 70, 0.5); }
+.boot-sub, .boot-msg { color: rgba(255, 255, 255, 0.92); text-shadow: 1px 1px 0 rgba(0, 40, 70, 0.5); }
+.boot-bar {
+  width: 180px;
+  height: 18px;
+  padding: 2px;
+  gap: 3px;
+  border: 1px solid #0f5f86;
+  border-radius: 3px;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+.boot-bar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: linear-gradient(#a8f08f, var(--leaf) 60%, var(--leaf-d)) !important;
+  animation: boot-slide 1.6s linear infinite;
+}
+.boot-bar span:nth-child(2) { animation-delay: 0.1s; }
+.boot-bar span:nth-child(3) { animation-delay: 0.2s; }
+@keyframes boot-slide { from { transform: translateX(-40px); } to { transform: translateX(190px); } }
+
+.login-screen {
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(89, 194, 90, 0.8), transparent 50%),
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.55), transparent 35%),
+    linear-gradient(#1585b0, #44c7e0 55%, #c8f5ff);
+}
+.login-user { border-radius: 6px; border-width: 1px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.login-user img { border-radius: 4px; border: 2px solid #fff; }

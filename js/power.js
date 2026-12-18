@@ -11,6 +11,32 @@ function show(id) {
   ['off-screen', 'boot-screen', 'login-screen', 'desktop'].forEach((x) => { $(x).hidden = x !== id; });
 }
 
+// 켜자마자 나오는 검은 글자 화면 (옛날 컴퓨터 자가 점검)
+const POST_LINES = [
+  'MONGLE BIOS v2.02  (C) 2002 My Little Room Inc.',
+  '',
+  'CPU : Puffy Cloud 800MHz',
+  'Memory Test : 262144K OK',
+  '',
+  'Detecting Primary Master ... MONGLE HDD 20GB',
+  'Detecting Primary Slave  ... CD-ROM',
+  'Detecting Mouse ......... OK',
+  'Detecting Messenger ..... Puffy Buddy',
+  '',
+  'Starting MY LITTLE ROOM ...',
+];
+async function postScreen() {
+  const pre = $('boot-post');
+  pre.textContent = '';
+  pre.hidden = false;
+  for (const line of POST_LINES) {
+    pre.textContent += line + '\n';
+    await wait(line ? 130 : 60);
+  }
+  await wait(400);
+  pre.hidden = true;
+}
+
 async function powerOn() {
   if (state !== 'off') return;
   state = 'booting';
@@ -22,6 +48,7 @@ async function powerOn() {
   show('boot-screen');
   // 같은 방문 중에 다시 켜면 부팅을 짧게
   const quick = sessionStorage.getItem('mlr-booted') === '1';
+  if (!quick) await postScreen();
   const msgs = ['구름 모으는 중…', '반짝이 채우는 중…', '거의 다 됐어요!'];
   for (const m of quick ? msgs.slice(2) : msgs) {
     $('boot-msg').textContent = m;
