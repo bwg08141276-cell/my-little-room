@@ -16,6 +16,14 @@ export const CREATOR = {
 
 export const GROUPS = [
   {
+    name: '친구',
+    buddies: [
+      // 닉네임(nick)·상태 메시지(mood)는 꾸밈 정해지면 바꾸기
+      { id: 'haeil', name: '반해일', nick: '반해일', mood: '', status: 'online', color: '#d0453f', avatar: 'assets/buddies/haeil.jpg' },
+      { id: 'arom', name: '신아롬', nick: '신아롬', mood: '', status: 'away', color: '#c4912a', avatar: 'assets/buddies/arom.jpg' },
+    ],
+  },
+  {
     name: '(예시) 작품 하나',
     buddies: [
       { id: 'a1', name: '(예시) 하루', nick: '★하루★', mood: '오늘도 맑음 ~', status: 'online', color: '#3f8fd0', avatar: '' },

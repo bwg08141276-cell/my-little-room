@@ -174,7 +174,7 @@ function openProfile(id) {
           ${avatar(b, 96)}
           <p class="pb-p-nick" style="color:${esc(b.color)}">${esc(b.nick)}</p>
           <p class="pb-p-name">${esc(b.name)} · ${esc(STATUS[b.status])}</p>
-          <p class="pb-p-mood">“${esc(b.mood)}”</p>
+          ${b.mood ? `<p class="pb-p-mood">“${esc(b.mood)}”</p>` : ""}
           ${rooms.length ? `<p class="pb-p-label">참여 중인 대화방</p>
             <div class="pb-p-rooms">${rooms.map((r) => `<button type="button" class="btn" data-room="${esc(r.id)}">${esc(r.title)}</button>`).join('')}</div>` : ''}
           ${b.id === CREATOR.id ? '<p class="pb-p-label">쪽지 보내기는 질문함이 연결되면 열려요.</p>' : ''}
