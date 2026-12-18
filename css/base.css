@@ -1,0 +1,54 @@
+/* ===== 기본 설정: 글꼴, 색, 초기화 ===== */
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('../assets/fonts/Galmuri11.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('../assets/fonts/Galmuri11-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --shell: #fbfefd;
+  --mint-l: #e3f8f0;
+  --mint: #bff0e0;
+  --mint-d: #7fd6bd;
+  --mint-dd: #3fae92;
+  --ink: #34405e;
+  --ink-soft: #66708c;
+  --pink: #ffb8d9;
+  --pink-d: #f27fb5;
+  --lav: #c9b8ff;
+  --sky: #9fdcff;
+  --yellow: #ffe27a;
+  --glass: rgba(255, 255, 255, 0.86);
+  --font: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --pixel: 'Galmuri11', var(--font);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font: 14px/1.5 var(--font);
+  color: var(--ink);
+  background: #eef8f4;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px dashed var(--mint-dd); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

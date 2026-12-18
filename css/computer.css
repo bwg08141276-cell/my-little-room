@@ -1,0 +1,322 @@
+/* ===== 방 배경과 책상 ===== */
+.scene {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 184, 217, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(159, 220, 255, 0.4), transparent 45%),
+    radial-gradient(#ffffff 1.5px, transparent 1.6px) 0 0 / 26px 26px,
+    linear-gradient(#f6fbff, #e9f7f1 70%);
+  overflow: hidden;
+}
+.scene::after {
+  /* 책상 윗면 */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(#fff7ee, #f3e6d6);
+  border-top: 2px solid #ffffff;
+  box-shadow: 0 -6px 18px rgba(120, 90, 60, 0.08);
+  z-index: 0;
+}
+
+/* ===== 컴퓨터 본체 (흰색 + 민트 반투명) ===== */
+.computer {
+  --w: min(1000px, calc(100vw - 32px), calc((100dvh - 32px) / 0.98));
+  position: relative;
+  z-index: 1;
+  width: var(--w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.monitor {
+  position: relative;
+  width: 100%;
+  padding: calc(var(--w) * 0.045) calc(var(--w) * 0.05) 0;
+  border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) calc(var(--w) * 0.08) calc(var(--w) * 0.08);
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.95), transparent 35%),
+    linear-gradient(165deg, #ffffff 0%, var(--shell) 35%, var(--mint-l) 75%, #d2f3e7 100%);
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.006) rgba(127, 214, 189, 0.45),
+    inset 0 calc(var(--w) * -0.02) calc(var(--w) * 0.04) rgba(127, 214, 189, 0.35),
+    inset 0 calc(var(--w) * 0.01) 0 #ffffff,
+    0 calc(var(--w) * 0.03) calc(var(--w) * 0.06) rgba(63, 174, 146, 0.25);
+}
+/* 뒤쪽 반투명 민트 껍데기 (가장자리로 살짝 비침) */
+.monitor::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--w) * -0.012) calc(var(--w) * 0.03) auto;
+  height: 70%;
+  z-index: -1;
+  border-radius: calc(var(--w) * 0.08);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 calc(var(--w) * 0.006), transparent 0 calc(var(--w) * 0.016)),
+    linear-gradient(rgba(127, 214, 189, 0.55), rgba(191, 240, 224, 0.25));
+  filter: blur(0.3px);
+}
+
+.bezel {
+  padding: calc(var(--w) * 0.018);
+  border-radius: calc(var(--w) * 0.032);
+  background: linear-gradient(#e7f3ef, #f8fdfb);
+  box-shadow: inset 0 calc(var(--w) * 0.004) calc(var(--w) * 0.012) rgba(52, 64, 94, 0.25), 0 1px 0 #fff;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.018) / calc(var(--w) * 0.022);
+  background: #0e1a1d;
+  box-shadow: inset 0 0 calc(var(--w) * 0.03) rgba(0, 0, 0, 0.6);
+  isolation: isolate;
+}
+
+/* 브라운관 유리 (주사선 + 반사광) */
+.crt-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 40%),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.22) 100%),
+    repeating-linear-gradient(rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.03) 2px 3px);
+}
+
+/* 턱 부분: 상표, 스피커, 전원 */
+.chin {
+  position: relative;
+  height: calc(var(--w) * 0.085);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.02);
+}
+.chin-brand {
+  position: absolute;
+  left: calc(var(--w) * 0.02);
+  font: 700 calc(var(--w) * 0.014) / 1 var(--pixel);
+  letter-spacing: 0.08em;
+  color: var(--mint-dd);
+  opacity: 0.8;
+}
+.chin-speaker {
+  width: calc(var(--w) * 0.18);
+  height: calc(var(--w) * 0.022);
+  border-radius: 99px;
+  background: radial-gradient(circle, rgba(63, 174, 146, 0.55) 1.2px, transparent 1.5px) 0 0 / calc(var(--w) * 0.009) calc(var(--w) * 0.009);
+}
+.power-led {
+  position: absolute;
+  right: calc(var(--w) * 0.075);
+  width: calc(var(--w) * 0.008);
+  height: calc(var(--w) * 0.008);
+  border-radius: 50%;
+  background: #c6d6d0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+body.is-on .power-led { background: #6dffb8; box-shadow: 0 0 8px #6dffb8; }
+
+.power-btn {
+  position: absolute;
+  right: calc(var(--w) * 0.03);
+  width: max(36px, calc(var(--w) * 0.036));
+  height: max(36px, calc(var(--w) * 0.036));
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mint-dd);
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--mint) 70%);
+  box-shadow: inset 0 -2px 4px rgba(63, 174, 146, 0.35), 0 2px 4px rgba(63, 174, 146, 0.3);
+}
+.power-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(63, 174, 146, 0.4); }
+body:not(.is-on) .power-btn { animation: power-glow 1.6s ease-in-out infinite; }
+@keyframes power-glow {
+  50% { box-shadow: 0 0 0 6px rgba(127, 214, 189, 0.35), 0 0 16px rgba(127, 214, 189, 0.8); }
+}
+
+.stand { display: flex; flex-direction: column; align-items: center; }
+.neck {
+  width: calc(var(--w) * 0.16);
+  height: calc(var(--w) * 0.04);
+  background: linear-gradient(90deg, #d7f3e9, #ffffff 40%, #cdeee3);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.foot {
+  width: calc(var(--w) * 0.34);
+  height: calc(var(--w) * 0.025);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #ffffff, var(--mint) 80%);
+  box-shadow: 0 6px 12px rgba(63, 174, 146, 0.25);
+}
+
+/* 책상 소품 (장식) */
+.desk-props {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5%;
+  z-index: 1;
+  width: min(1000px, 96vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.keyboard {
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  width: 24%;
+  aspect-ratio: 5 / 1;
+  border-radius: 10px 10px 16px 16px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7%, rgba(63, 174, 146, 0.25) 7% 7.6%),
+    linear-gradient(#ffffff, var(--mint-l));
+  box-shadow: inset 0 -4px 0 rgba(127, 214, 189, 0.5), 0 4px 8px rgba(63, 174, 146, 0.2);
+}
+.mouse {
+  position: absolute;
+  right: 12%;
+  bottom: 4px;
+  width: 4.5%;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 40% 30%, #ffffff, var(--mint) 85%);
+  box-shadow: 0 4px 8px rgba(63, 174, 146, 0.25);
+}
+.postit {
+  position: absolute;
+  right: 2%;
+  bottom: 30px;
+  width: 92px;
+  padding: 10px 8px;
+  font: 11px/1.5 var(--pixel);
+  color: #8a5a7a;
+  background: #fff3a8;
+  transform: rotate(5deg);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== 화면 층: 꺼짐 / 부팅 / 로그인 ===== */
+.layer { position: absolute; inset: 0; }
+
+.off-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(ellipse at 40% 30%, #1b2b2e, #0b1416 70%);
+}
+.big-power {
+  display: none; /* 휴대폰에서만 보임 (responsive.css) */
+  width: 84px;
+  height: 84px;
+  padding: 18px;
+  border: 2px solid var(--mint-d);
+  border-radius: 50%;
+  color: var(--mint);
+  background: rgba(127, 214, 189, 0.12);
+  box-shadow: 0 0 24px rgba(127, 214, 189, 0.4);
+}
+.off-hint {
+  margin: 0;
+  font: 13px var(--pixel);
+  color: rgba(191, 240, 224, 0.75);
+  animation: blink 1.6s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* 켜질 때 브라운관 효과 */
+.screen.turning-on .boot-screen { animation: crt-on 0.55s ease-out; }
+@keyframes crt-on {
+  0% { transform: scale(1, 0.004); filter: brightness(4); }
+  45% { transform: scale(1, 0.004); filter: brightness(4); }
+  70% { transform: scale(1, 1); filter: brightness(2); }
+  100% { transform: scale(1, 1); filter: brightness(1); }
+}
+.screen.turning-off .layer:not([hidden]) { animation: crt-off 0.5s ease-in forwards; }
+@keyframes crt-off {
+  0% { transform: scale(1, 1); filter: brightness(1); }
+  60% { transform: scale(1, 0.004); filter: brightness(3); }
+  100% { transform: scale(0, 0.004); filter: brightness(5); }
+}
+
+.boot-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(160deg, #c9f2ff, #ffe0f0 60%, #e9e0ff);
+  color: var(--ink);
+}
+.boot-logo { width: 96px; height: 96px; animation: float 2.4s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+.boot-title { margin: 8px 0 0; font: 700 22px var(--pixel); letter-spacing: 0.08em; }
+.boot-sub { margin: 0; font: 12px var(--pixel); color: var(--ink-soft); }
+.boot-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 3px rgba(52, 64, 94, 0.2);
+}
+.boot-bar span {
+  width: 14px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--mint-d);
+  animation: boot-dot 0.9s ease-in-out infinite;
+}
+.boot-bar span:nth-child(2) { animation-delay: 0.15s; background: var(--pink); }
+.boot-bar span:nth-child(3) { animation-delay: 0.3s; background: var(--lav); }
+@keyframes boot-dot { 50% { transform: translateY(-4px); opacity: 0.5; } }
+.boot-msg { margin: 6px 0 0; font: 11px var(--pixel); color: var(--ink-soft); }
+
+.login-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.6), transparent 40%),
+    linear-gradient(160deg, #8fd6ff, #c9b8ff 55%, #ffb8d9);
+  color: #fff;
+}
+.login-title { margin: 0; font: 700 16px var(--pixel); text-shadow: 0 2px 0 rgba(52, 64, 94, 0.25); }
+.login-users { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.login-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 170px;
+  padding: 16px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s, background 0.15s;
+}
+.login-user:hover, .login-user:focus-visible { transform: translateY(-3px); background: rgba(255, 255, 255, 0.4); }
+.login-user img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 4px 10px rgba(52, 64, 94, 0.2); }
+.login-name { font: 700 15px var(--pixel); }
+.login-desc { font-size: 12px; opacity: 0.9; }
+.login-welcome { margin: 0; font: 700 18px var(--pixel); animation: float 1.2s ease-in-out infinite; }

@@ -1,13 +1,15 @@
-// 사이트 전체 설정. 이름이나 문구를 바꿀 때는 이 파일만 고치면 됩니다.
+// 사이트 전체 설정. 이름이나 문구는 여기서 바꿔요.
 export const CONFIG = {
-  title: 'MY LITTLE ROOM',
-  subtitle: 'A little retro world, just for you.',
-  // 대화창에 표시되는 크리에이터 캐릭터 이름
-  creatorName: '방장',
-  // 방 원본 크기 (픽셀). 화면에서는 이 크기를 정수 배율로 확대합니다.
-  roomWidth: 384,
-  roomHeight: 320,
-  tile: 32,
-  // 대화 글자 출력 속도 (ms / 글자)
-  typeSpeed: 32,
+  siteName: 'MY LITTLE ROOM',
+  osName: 'MY LITTLE ROOM',
+  osEdition: 'mongle edition · 2002',
+  creatorName: '방장', // 크리에이터 닉네임 (정해지면 바꾸기)
+  version: '1단계 (바탕화면)',
 };
+
+// 바탕화면 그림 목록 (assets/wallpapers/ 의 파일 이름)
+export const WALLPAPERS = [
+  { id: 'cloud-hill', name: '구름 언덕' },
+  { id: 'sunset-grid', name: '노을 그리드' },
+  { id: 'starry-night', name: '밤 별빛' },
+];

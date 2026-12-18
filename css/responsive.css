@@ -1,47 +1,44 @@
-/* ===== 가로 화면 (PC, 가로로 든 태블릿): 대화창이 방 아래쪽에 겹쳐 뜸 ===== */
-body:not(.is-stacked) .dialogue {
-  position: absolute;
-  left: calc(8px * var(--scale));
-  right: calc(8px * var(--scale));
-  top: calc(var(--room-h) - 8px * var(--scale));
-  transform: translateY(-100%);
-  max-height: calc(var(--room-h) * 0.62);
-  overflow-y: auto;
-  z-index: 5;
-}
-body:not(.is-stacked) .room-hint {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--room-h) - 12px - 8px * var(--scale));
-  transform: translate(-50%, -100%);
-  margin: 0;
-  padding: 4px 10px;
-  background: rgba(43, 29, 39, 0.75);
-  border: 2px solid var(--cream-l);
-  pointer-events: none;
+/* ===== 휴대폰 (좁은 화면, 낮은 가로 화면) =====
+   컴퓨터 외관은 숨기고 화면 부분만 꽉 차게 보여요. 창은 전체 화면으로 열려요. */
+@media (max-width: 760px), (max-height: 520px) {
+  .scene { padding: 0; background: #0e1a1d; }
+  .scene::after, .desk-props, .stand, .chin, .monitor::before { display: none; }
+  .computer { --w: 100vw; width: 100vw; height: 100dvh; }
+  .monitor { height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .bezel { height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .screen { aspect-ratio: auto; height: 100%; border-radius: 0; }
+  .crt-glass { background: repeating-linear-gradient(rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.018) 2px 3px); }
+
+  .big-power { display: block; }
+  .off-hint { font-size: 12px; }
+
+  .icons {
+    inset: 10px 8px auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .icon { width: 100%; }
+  .icon img { width: 52px; height: 52px; }
+
+  .win { border-radius: 0; border: 0; }
+  .win-titlebar { height: 42px; cursor: default; }
+  .win-btn { width: 32px; height: 32px; }
+  .win-btn[data-act='max'] { display: none; }
+
+  .np { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .np-side { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; max-height: 120px; border-right: 0; border-bottom: 1px solid rgba(127, 214, 189, 0.6); }
+  .np-side .np-group { display: none; }
+  .np-list { display: flex; gap: 4px; }
+  .np-list button { width: auto; max-width: 160px; }
+  .np-empty { white-space: nowrap; }
+  .np-new { flex: none; margin-top: 0; }
+
+  .menu-sound span { display: none; }
+  .tray-clock { padding: 4px 6px; }
+  .task { flex-basis: 120px; }
 }
 
-/* ===== 세로 화면 (휴대폰, 세로로 든 태블릿): 대화창이 방 아래에 붙음 ===== */
-body.is-stacked .stage { width: var(--room-w); }
-body.is-stacked .dialogue {
-  margin-top: 10px;
-  min-height: 150px;
-}
-body.is-stacked .topbar { margin-left: 8px; margin-right: 8px; }
-
-@media (min-width: 600px) {
-  body.is-stacked .dialogue { min-height: 200px; }
-  .logo-main { font-size: 22px; }
-  .chip { font-size: 12px; }
-}
-
-/* 아주 좁은 휴대폰 */
-@media (max-width: 400px) {
-  .topbar { padding: 5px 6px; }
-  .logo-main { font-size: 16px; }
-  .logo-sub { font-size: 10px; }
-  .status { gap: 4px; }
-  .chip { padding: 2px 5px; font-size: 10px; }
-  .dialogue { gap: 6px; }
-  .dlg-name { font-size: 11px; }
+/* 아이패드 세로처럼 중간 크기: 컴퓨터는 보이되 소품은 줄임 */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .postit { display: none; }
 }
