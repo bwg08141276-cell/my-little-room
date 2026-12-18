@@ -1,0 +1,47 @@
+/* ===== 가로 화면 (PC, 가로로 든 태블릿): 대화창이 방 아래쪽에 겹쳐 뜸 ===== */
+body:not(.is-stacked) .dialogue {
+  position: absolute;
+  left: calc(8px * var(--scale));
+  right: calc(8px * var(--scale));
+  top: calc(var(--room-h) - 8px * var(--scale));
+  transform: translateY(-100%);
+  max-height: calc(var(--room-h) * 0.62);
+  overflow-y: auto;
+  z-index: 5;
+}
+body:not(.is-stacked) .room-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--room-h) - 12px - 8px * var(--scale));
+  transform: translate(-50%, -100%);
+  margin: 0;
+  padding: 4px 10px;
+  background: rgba(43, 29, 39, 0.75);
+  border: 2px solid var(--cream-l);
+  pointer-events: none;
+}
+
+/* ===== 세로 화면 (휴대폰, 세로로 든 태블릿): 대화창이 방 아래에 붙음 ===== */
+body.is-stacked .stage { width: var(--room-w); }
+body.is-stacked .dialogue {
+  margin-top: 10px;
+  min-height: 150px;
+}
+body.is-stacked .topbar { margin-left: 8px; margin-right: 8px; }
+
+@media (min-width: 600px) {
+  body.is-stacked .dialogue { min-height: 200px; }
+  .logo-main { font-size: 22px; }
+  .chip { font-size: 12px; }
+}
+
+/* 아주 좁은 휴대폰 */
+@media (max-width: 400px) {
+  .topbar { padding: 5px 6px; }
+  .logo-main { font-size: 16px; }
+  .logo-sub { font-size: 10px; }
+  .status { gap: 4px; }
+  .chip { padding: 2px 5px; font-size: 10px; }
+  .dialogue { gap: 6px; }
+  .dlg-name { font-size: 11px; }
+}

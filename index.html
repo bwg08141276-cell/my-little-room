@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MY LITTLE ROOM</title>
+  <meta name="description" content="A little retro world, just for you.">
+  <meta name="theme-color" content="#1d3a2c">
+  <link rel="preload" href="assets/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/room.css">
+  <link rel="stylesheet" href="css/dialogue.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- 로딩 화면 -->
+  <div id="loading" class="loading" role="status" aria-live="polite">
+    <p class="loading-title">MY LITTLE ROOM</p>
+    <div class="loading-bar"><span id="loading-fill"></span></div>
+    <p id="loading-text" class="loading-text">방 문을 여는 중…</p>
+  </div>
+
+  <header class="topbar">
+    <h1 class="logo">
+      <span class="logo-main">MY LITTLE ROOM</span>
+      <span class="logo-sub">A little retro world, just for you.</span>
+    </h1>
+    <div class="status">
+      <span id="date-chip" class="chip"></span>
+      <span id="light-chip" class="chip" aria-live="polite"></span>
+      <button id="sound-btn" class="chip chip-btn" type="button" aria-pressed="true"></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="room-wrap" id="room-wrap">
+      <canvas id="room" aria-label="크리에이터의 방. 물건을 누르면 대화가 나와요."></canvas>
+      <div id="hit-layer" class="hit-layer"></div>
+      <div id="hover-label" class="hover-label" hidden></div>
+    </div>
+
+    <!-- 스타듀밸리 스타일 대화창 -->
+    <section id="dialogue" class="dialogue" hidden aria-live="polite">
+      <div class="dlg-side">
+        <div class="dlg-portrait" role="img" aria-label="캐릭터 초상화"></div>
+        <div class="dlg-name"></div>
+      </div>
+      <div class="dlg-body">
+        <p class="dlg-text"></p>
+        <div class="dlg-choices" hidden></div>
+        <span class="dlg-next" hidden aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <p id="room-hint" class="room-hint">물건이나 캐릭터를 눌러 보세요</p>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
